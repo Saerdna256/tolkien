@@ -10,7 +10,8 @@ class HTMLNode:
         self.props = props
 
     def to_html(self):
-        raise NotImplementedError
+        # This only gets implemented in the child classes
+        raise NotImplementedError("HTMLNode's to_html() should not be directly called")
 
     def props_to_html(self) -> str:
         result = ""
