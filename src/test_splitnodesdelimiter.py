@@ -11,6 +11,7 @@ class TestSplitNodesDelimiter(unittest.TestCase):
         TextNode("Let's try **BOLD TEXT** and _italic Text_", TextType.TEXT),
         TextNode("Let's try **BOLD TEXT** and **ANOTHER BOLD TEXT**", TextType.TEXT),
         TextNode("How do we fare with `a code block with **bold text inside**`?", TextType.TEXT),
+        TextNode("This is **invalid markup!", TextType.TEXT)
     ]
 
     def test_invalid_nodes(self) -> None:
@@ -18,6 +19,9 @@ class TestSplitNodesDelimiter(unittest.TestCase):
 
     def test_invalid_delimiter(self) -> None:
         self.assertRaises(ValueError, lambda:split_nodes_delimiter(self.compoundNodes, None, TextType.TEXT)) # pyright: ignore[reportArgumentType]
+
+    def test_invalid_markup(self) -> None:
+        self.assertRaises(ValueError, lambda:split_nodes_delimiter([self.compoundNodes[6]], "**", TextType.BOLD))
 
     def test_onlyNoneTextNode(self) -> None:
         expected = [TextNode("This already is code!", TextType.CODE)]
