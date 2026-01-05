@@ -1,5 +1,4 @@
 from enum import Enum
-from leafnode import LeafNode
 
 class TextType(Enum):
     TEXT = 'text'
@@ -25,27 +24,3 @@ class TextNode:
         return f"TextNode({self.text}, {self.text_type.value}, {self.url})"
     
 
-# Helper to turn a TextNode into a html LeafNode
-def text_node_to_html_node(text_node : TextNode) -> LeafNode:
-    match text_node.text_type:
-        case TextType.TEXT:
-            return LeafNode(None, text_node.text)
-        
-        case TextType.BOLD:
-            return LeafNode('b', text_node.text)
-        
-        case TextType.ITALIC:
-            return LeafNode('i', text_node.text)
-        
-        case TextType.CODE:
-            return LeafNode('code', text_node.text)
-        
-        case TextType.IMAGE:
-            return LeafNode('img', '', {"src":text_node.url, "alt":text_node.text}) # pyright: ignore[reportArgumentType]
-        
-        case TextType.LINK:
-            return LeafNode('a', text_node.text, {"href":text_node.url}) # pyright: ignore[reportArgumentType]
-        
-        case _:
-            raise ValueError("TextNode of unknown type encountered")
-        
