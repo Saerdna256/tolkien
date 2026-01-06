@@ -1,3 +1,4 @@
+import re
 from textnode import TextType, TextNode
 from leafnode import LeafNode
 
@@ -60,3 +61,12 @@ def split_nodes_delimiter(old_nodes:list[TextNode], delimiter:str, text_type:Tex
 
     # all nodes processed
     return new_nodes
+
+# Extracts image links from raw markdown as tuples (alt_text,url)
+def extract_markdown_images(text:str) -> list[tuple]:
+    return re.findall(r"!\[(.+?)\]\((.+?)\)", text)
+
+# Extracts hyperlinks from raw markdown as tuples (anchor,url)
+def extract_markdown_links(text:str) -> list[tuple]:
+    return re.findall(r"[^!]\[(.+?)\]\((.+?)\)", text)
+
