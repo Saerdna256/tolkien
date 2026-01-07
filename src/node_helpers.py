@@ -64,9 +64,66 @@ def split_nodes_delimiter(old_nodes:list[TextNode], delimiter:str, text_type:Tex
 
 # Extracts image links from raw markdown as tuples (alt_text,url)
 def extract_markdown_images(text:str) -> list[tuple]:
-    return re.findall(r"!\[(.+?)\]\((.+?)\)", text)
+    return re.findall(r"!\[([^\[\]]*)\]\(([^\(\)]*)\)", text)
 
 # Extracts hyperlinks from raw markdown as tuples (anchor,url)
 def extract_markdown_links(text:str) -> list[tuple]:
-    return re.findall(r"[^!]\[(.+?)\]\((.+?)\)", text)
+    return re.findall(r"(?<!!)\[([^\[\]]*)\]\(([^\(\)]*)\)", text)
 
+# Takes a list of nodes and splits them into image-nodes and new text nodes for eveything other
+def split_nodes_image(old_nodes:list[TextNode]) -> list[TextNode]:    
+    if (old_nodes is None) or (old_nodes == []):
+        return []
+    new_nodes:list[TextNode] = []
+    for node in old_nodes:        
+        images = extract_markdown_images(node.text)                
+        if images == []:
+            # There are no images to extract, so just copy this node to the new list untouched
+            new_nodes.append(node)
+            continue
+        working = node.text
+        for image in images:
+            # construct splitter            
+            splitter = f"![{image[0]}]({image[1]})"            
+            split_strings = working.split(splitter, maxsplit=1) # contains maximum of 2 strings: One before, one after the current image            
+            if split_strings[0] != "":
+                new_nodes.append(TextNode(split_strings[0], TextType.TEXT)) # potential Text before the image
+                                                                            # if there was none, the list starts with an empty string
+            # construct the image node
+            new_nodes.append(TextNode(image[0], TextType.IMAGE, image[1]))
+            # continue working with the rest of the string
+            working = split_strings[1]
+        # after all images are processed and if there is still a string left, include the rest as a new TextNode
+        if working != "":
+            new_nodes.append(TextNode(working, TextType.TEXT))                           
+
+    return new_nodes
+
+# Takes a list of nodes and splits them into link-nodes and new text nodes for eveything other
+def split_nodes_link(old_nodes:list[TextNode]) -> list[TextNode]:    
+    if (old_nodes is None) or (old_nodes == []):
+        return []
+    new_nodes:list[TextNode] = []
+    for node in old_nodes:        
+        links = extract_markdown_links(node.text)                
+        if links == []:
+            # There are no images to extract, so just copy this node to the new list untouched
+            new_nodes.append(node)
+            continue
+        working = node.text
+        for link in links:
+            # construct splitter            
+            splitter = f"[{link[0]}]({link[1]})"            
+            split_strings = working.split(splitter, maxsplit=1) # contains maximum of 2 strings: One before, one after the current link            
+            if split_strings[0] != "":
+                new_nodes.append(TextNode(split_strings[0], TextType.TEXT)) # potential Text before the link
+                                                                            # if there was none, the list starts with an empty string
+            # construct the link node
+            new_nodes.append(TextNode(link[0], TextType.LINK, link[1]))
+            # continue working with the rest of the string
+            working = split_strings[1]
+        # after all links are processed and if there is still a string left, include the rest as a new TextNode
+        if working != "":
+            new_nodes.append(TextNode(working, TextType.TEXT))                           
+
+    return new_nodes

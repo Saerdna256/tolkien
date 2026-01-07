@@ -36,6 +36,10 @@ class TestExtractMarkdownLinks(unittest.TestCase):
         )
         self.assertListEqual([("google.com", "https://www.google.com")], matches)
 
+    def test_onlylink(self) -> None:
+        matches = extract_markdown_links("[shithole](https://google.com/shithole)")
+        self.assertEqual([("shithole", "https://google.com/shithole")], matches)
+
     def test_empty_string_links(self) -> None:
         matches = extract_markdown_links("")
         self.assertListEqual([], matches)
