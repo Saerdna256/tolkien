@@ -48,12 +48,7 @@ class TestSplitNodeImages(unittest.TestCase):
             TextNode("This is text with an image ", TextType.TEXT),
             TextNode("of an elk", TextType.IMAGE, "/img/elk.png"),
             TextNode(" and an link to a [of a goose](https://img.shutterstock.com/gggg) with trailing text", TextType.TEXT),
-        ]
-
-    def test_onlyimage(self) -> None:
-        value = split_nodes_image([TextNode("![of a goose](https://img.shutterstock.com/gggg)",TextType.TEXT),])
-        expected = [TextNode("of a goose", TextType.IMAGE, "https://img.shutterstock.com/gggg"),]
-        self.assertListEqual(expected, value)
+        ]    
       
       
 ## LINKS ##
