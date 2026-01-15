@@ -1,5 +1,6 @@
 from htmlnode import HTMLNode
 from parentnode import ParentNode
+from leafnode import LeafNode
 from node_helpers import text_node_to_html_node
 from texttotextnode import text_to_textnodes
 
@@ -53,8 +54,18 @@ def text_to_heading(text:str) -> ParentNode:
         
     return ParentNode(f"h{level}", children) # pyright: ignore[reportArgumentType]
     
+# takes a block of markup and turns it into a preformatted code segment, not pasing the inner markup!
+def text_to_code(text:str) -> ParentNode:
+    if text is None:
+        raise ValueError("No text object for text_to_code")
+    if len(text) > 8:
+        text = text[4:-4] # remove '```' and newlines at beginning and end
+    else:
+        text = "" # emptry code segment for some reason
+    child = LeafNode(None, text)
+    return ParentNode("code", [child])
 
-# TODO: blockquote, unordered list, ordered list, code
+# TODO: blockquote, unordered list, ordered list
 
 
 

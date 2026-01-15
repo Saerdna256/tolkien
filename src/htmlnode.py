@@ -26,7 +26,6 @@ class HTMLNode:
         return f"HTMLNode(Tag: {self.tag}, Value: {self.value}, Children: {self.children}, Props: {self.props})"
     
     def __eq__(self, value: object) -> bool:
-        if not isinstance(self, HTMLNode):
-            return False
-        assert isinstance(value, HTMLNode)
+        if not isinstance(value, HTMLNode):
+            return False        
         return (self.tag == value.tag) and (self.value == value.value) and (self.children == value.children) and (self.props == value.props)

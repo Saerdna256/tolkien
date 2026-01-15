@@ -22,5 +22,10 @@ class LeafNode(HTMLNode):
             leaf_string += f"</{self.tag}>"
 
         return leaf_string
+    
+    def __eq__(self, value: object) -> bool:
+        if not isinstance(value, LeafNode):
+            return False
+        return (self.tag == value.tag) and (self.value == value.value) and (self.props == value.props)
         
     

@@ -1,6 +1,6 @@
 import unittest
 
-from mdblockhelpers import text_to_child, text_to_paragraph, text_to_heading
+from mdblockhelpers import text_to_child, text_to_paragraph, text_to_heading, text_to_code
 from leafnode import LeafNode
 from parentnode import ParentNode
 
@@ -92,3 +92,24 @@ class TestTextToHeading(unittest.TestCase):
         expected_node = ParentNode("h6", expected_children) # pyright: ignore[reportArgumentType]
         result = text_to_heading(input)
         self.assertEqual(result, expected_node)
+
+class TestTextToCode(unittest.TestCase):
+    def test_none(self) -> None:
+        self.assertRaises(ValueError, lambda:text_to_code(None)) # pyright: ignore[reportArgumentType]
+
+    def test_empty(self) -> None:
+        input = "```\n\n```"
+        expected_child = LeafNode(None, "")
+        expected = ParentNode("code", [expected_child])
+        result = text_to_code(input)
+        self.assertEqual(result, expected)
+    
+    def test_basic_case(self) -> None:
+        input = """```
+This is preformatted code
+in two lines!
+```"""
+        expected_inner = LeafNode(None, "This is preformatted code\nin two lines!")
+        expected = ParentNode("code", [expected_inner])
+        result = text_to_code(input)        
+        self.assertEqual(result, expected)

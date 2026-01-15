@@ -1,6 +1,6 @@
 from parentnode import ParentNode
 from blocktype import BlockType, block_to_block_type
-from mdblockhelpers import markdown_to_blocks, text_to_paragraph, text_to_heading
+from mdblockhelpers import markdown_to_blocks, text_to_paragraph, text_to_heading, text_to_code
 
 def markdown_to_html_node(markdown:str) -> ParentNode:
     if (markdown is None) or (markdown == ""):
@@ -19,16 +19,15 @@ def markdown_to_html_node(markdown:str) -> ParentNode:
                 childNodes.append(text_to_heading(block))
                 break
             case BlockType.CODE:
+                code_tag = text_to_code(block)
+                childNodes.append(ParentNode("pre", [code_tag]))
                 break
             case BlockType.QUOTE:
                 break
             case BlockType.UNORDERED_LIST:
                 break
             case BlockType.ORDERED_LIST:
-                break
-            case _:
-                # This should never! execute
-                raise ValueError("Could not find a suitable html block tpye for:\n"+block)            
+                break                        
 
     # collect all children
     return ParentNode("div", childNodes)

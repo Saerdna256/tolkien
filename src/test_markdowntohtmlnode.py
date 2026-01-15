@@ -35,8 +35,22 @@ class TestMarkdownToHtmlNode(unittest.TestCase):
     
     def test_heading2(self) -> None:
         input = "## This is a heading2"
-        expectedChildren = [LeafNode(None, "This is a heading2")]
-        expectedParent = ParentNode("h2", expectedChildren) # pyright: ignore[reportArgumentType]
-        expected = ParentNode("div", [expectedParent])
+        expected_children = [LeafNode(None, "This is a heading2")]
+        expected_parent = ParentNode("h2", expected_children) # pyright: ignore[reportArgumentType]
+        expected = ParentNode("div", [expected_parent])
         result = markdown_to_html_node(input)
         self.assertEqual(result, expected)
+
+    def test_code(self) -> None:
+        input = """```
+These are two lines
+of **preformatted** code
+```"""
+        
+        expected_inner_child = LeafNode(None, "These are two lines\nof **preformatted** code")
+        expected_outer_child = ParentNode("code", [expected_inner_child])        
+        expected_parent = ParentNode("pre", [expected_outer_child])
+        expected = ParentNode("div", [expected_parent])
+        result = markdown_to_html_node(input)
+        self.assertEqual(expected, result)
+        

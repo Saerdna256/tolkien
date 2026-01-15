@@ -20,5 +20,10 @@ class ParentNode(HTMLNode):
         return_string += f"</{self.tag}>"
 
         return return_string
+    
+    def __eq__(self, value: object) -> bool:
+        if not isinstance(value, ParentNode):
+            return False
+        return (self.tag == value.tag) and (self.children == value.children) and (self.props == value.props)
         
         
