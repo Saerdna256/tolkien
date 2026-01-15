@@ -1,7 +1,9 @@
 from htmlnode import HTMLNode
+from parentnode import ParentNode
 from textnode import TextNode
-from texttotextnode import text_to_textnodes
 from node_helpers import text_node_to_html_node
+from texttotextnode import text_to_textnodes
+
 
 # Takes a string of markup and splits it into several blocks at double newlines, discarding any superfluous newlines
 def markdown_to_blocks(markdown:str) -> list[str]:
@@ -25,9 +27,17 @@ def text_to_child(text:str) -> list[HTMLNode]:
     for node  in text_nodes:
         child_nodes.append(text_node_to_html_node(node))
     return child_nodes
-    
 
-# TODO: blockquote, unordered list, ordered list, code, headings1-6, paragrapgh
+# takes a paragraph of markup and turns it into a html paragraph while also parsing the inner markup     
+def text_to_paragraph(text:str) -> ParentNode:
+    if(text is None):
+        raise ValueError("No text object for text_to_paragraph!")
+    # replace newlines with " "
+    text = ' '.join(text.splitlines())
+    children = text_to_child(text)
+    return ParentNode("p", children) # pyright: ignore[reportArgumentType]
+
+# TODO: blockquote, unordered list, ordered list, code, headings1-6
 
 
 
