@@ -53,4 +53,14 @@ of **preformatted** code
         expected = ParentNode("div", [expected_parent])
         result = markdown_to_html_node(input)
         self.assertEqual(expected, result)
+
+    def test_blockquote(self) -> None:
+        input = """> Line One
+> Line Two
+> Line Three"""
+        expected_quote = LeafNode(None, "Line One\nLine Two\nLine Three")
+        expected_node = ParentNode("blockquote", [expected_quote])
+        expected = ParentNode("div", [expected_node])
+        result = markdown_to_html_node(input)
+        self.assertEqual(result, expected)
         

@@ -1,6 +1,7 @@
 import unittest
 
-from mdblockhelpers import text_to_child, text_to_paragraph, text_to_heading, text_to_code
+from mdblockhelpers import text_to_child, text_to_paragraph, text_to_heading, text_to_code,\
+                            text_to_blockquote
 from leafnode import LeafNode
 from parentnode import ParentNode
 
@@ -112,4 +113,24 @@ in two lines!
         expected_inner = LeafNode(None, "This is preformatted code\nin two lines!")
         expected = ParentNode("code", [expected_inner])
         result = text_to_code(input)        
+        self.assertEqual(result, expected)
+
+class TestTextToBlockquote(unittest.TestCase):
+    def test_none(self) -> None:
+        self.assertRaises(ValueError, lambda:text_to_blockquote(None)) # pyright: ignore[reportArgumentType]
+        
+    def test_empty(self) -> None:
+        self.maxDiff = None
+        input = "> "        
+        expected = ParentNode("blockquote", [])
+        result = text_to_blockquote(input)        
+        self.assertEqual(result, expected)
+
+    def test_basic_case(self) -> None:
+        input = """> Line One
+> Line Two
+> Line Three"""
+        expected_child = LeafNode(None, "Line One\nLine Two\nLine Three")
+        expected = ParentNode("blockquote", [expected_child])
+        result = text_to_blockquote(input)        
         self.assertEqual(result, expected)
