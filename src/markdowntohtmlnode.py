@@ -1,6 +1,6 @@
 from parentnode import ParentNode
 from blocktype import BlockType, block_to_block_type
-from mdblockhelpers import markdown_to_blocks, text_to_paragraph
+from mdblockhelpers import markdown_to_blocks, text_to_paragraph, text_to_heading
 
 def markdown_to_html_node(markdown:str) -> ParentNode:
     if (markdown is None) or (markdown == ""):
@@ -10,12 +10,13 @@ def markdown_to_html_node(markdown:str) -> ParentNode:
     # split the markdown into blocks and iterate over these    
     blocks = markdown_to_blocks(markdown)
     for block in blocks:
-        block_type = block_to_block_type(block)
+        block_type = block_to_block_type(block)        
         match block_type:
             case BlockType.PARAGRAPH:
                 childNodes.append(text_to_paragraph(block))
                 break
-            case BlockType.HEADING:
+            case BlockType.HEADING:                
+                childNodes.append(text_to_heading(block))
                 break
             case BlockType.CODE:
                 break

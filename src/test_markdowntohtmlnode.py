@@ -14,8 +14,6 @@ class TestMarkdownToHtmlNode(unittest.TestCase):
     
     def test_paragrapgh(self) -> None:
         input = "This is **BOLD** and _italics_ text, together\nthis ```**code**``` and  a [link](https://google.com/) as well as an ![image](/img/test.png)!"
-        #expected = "<p>This is <b>BOLD</b> and <i>italics</i> test, together this <code>**code</code> and a <a href=\"https://google.com/\">link</a> as well as an <img src=\"/immg/test.png\" alt=\"image\"!</p>"
-        
         expected_children = [
             LeafNode(None, "This is "),
             LeafNode("b", "BOLD"),
@@ -34,3 +32,11 @@ class TestMarkdownToHtmlNode(unittest.TestCase):
         result = markdown_to_html_node(input)
         
         self.assertEqual(expected, result) # pyright: ignore[reportArgumentType]
+    
+    def test_heading2(self) -> None:
+        input = "## This is a heading2"
+        expectedChildren = [LeafNode(None, "This is a heading2")]
+        expectedParent = ParentNode("h2", expectedChildren) # pyright: ignore[reportArgumentType]
+        expected = ParentNode("div", [expectedParent])
+        result = markdown_to_html_node(input)
+        self.assertEqual(result, expected)

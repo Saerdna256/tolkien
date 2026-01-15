@@ -1,6 +1,5 @@
 from htmlnode import HTMLNode
 from parentnode import ParentNode
-from textnode import TextNode
 from node_helpers import text_node_to_html_node
 from texttotextnode import text_to_textnodes
 
@@ -37,7 +36,25 @@ def text_to_paragraph(text:str) -> ParentNode:
     children = text_to_child(text)
     return ParentNode("p", children) # pyright: ignore[reportArgumentType]
 
-# TODO: blockquote, unordered list, ordered list, code, headings1-6
+# takes a block of markup and turns it into a html heading depending on the number of # signs at the beginning
+def text_to_heading(text:str) -> ParentNode:
+    if (text is None):
+        raise ValueError("No text object for text_to_heading!")
+    #determine heading level and remove the '#'-chaarcters
+    level = 0
+    while(text[level] == '#'):
+        level += 1        
+    text = text[level+1:]
+    if(level > 6):
+        level = 6
+    children = text_to_child(text)
+    if level < 1:      
+        raise ValueError("Not a valid heading!")
+        
+    return ParentNode(f"h{level}", children) # pyright: ignore[reportArgumentType]
+    
+
+# TODO: blockquote, unordered list, ordered list, code
 
 
 

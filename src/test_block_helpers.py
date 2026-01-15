@@ -1,6 +1,6 @@
 import unittest
 
-from mdblockhelpers import text_to_child, text_to_paragraph
+from mdblockhelpers import text_to_child, text_to_paragraph, text_to_heading
 from leafnode import LeafNode
 from parentnode import ParentNode
 
@@ -64,3 +64,31 @@ class TestTextToParagraph(unittest.TestCase):
         ]
         expected_node = ParentNode("p", expected_children) # pyright: ignore[reportArgumentType]
         self.assertEqual(text_to_paragraph(input), expected_node)
+
+class TestTextToHeading(unittest.TestCase):
+    def test_none(self) -> None:
+        self.assertRaises(ValueError, lambda:text_to_paragraph(None)) # pyright: ignore[reportArgumentType]
+    
+    def test_blank(self) -> None:
+        self.assertRaises(ValueError, lambda:text_to_heading("blorb!")) # pyright: ignore[reportArgumentType]
+
+    def test_h1(self) -> None:
+        input = "# This is a heading 1"
+        expected_children = [LeafNode(None, "This is a heading 1")]
+        expected_node = ParentNode("h1", expected_children) # pyright: ignore[reportArgumentType]
+        result = text_to_heading(input)
+        self.assertEqual(expected_node, result)
+
+    def test_h5(self) -> None:
+        input = "##### This is a heading 5"
+        expected_children = [LeafNode(None, "This is a heading 5")]
+        expected_node = ParentNode("h5", expected_children) # pyright: ignore[reportArgumentType]
+        result = text_to_heading(input)
+        self.assertEqual(expected_node, result)
+
+    def test_overflow(self) -> None:
+        input = "######## Overflow"
+        expected_children = [LeafNode(None, "Overflow")]
+        expected_node = ParentNode("h6", expected_children) # pyright: ignore[reportArgumentType]
+        result = text_to_heading(input)
+        self.assertEqual(result, expected_node)
