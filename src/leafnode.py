@@ -14,9 +14,12 @@ class LeafNode(HTMLNode):
         if (self.tag is None) or (self.tag == ''):
             return self.value
         
-        leaf_string = f"<{self.tag}{self.props_to_html()}>"        
-        leaf_string += self.value
-        leaf_string += f"</{self.tag}>"
+        if self.tag == "img":
+            leaf_string = f"<img {self.props_to_html()} />"
+        else:
+            leaf_string = f"<{self.tag}{self.props_to_html()}>"        
+            leaf_string += self.value
+            leaf_string += f"</{self.tag}>"
 
         return leaf_string
         
