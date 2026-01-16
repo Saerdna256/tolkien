@@ -14,7 +14,7 @@ def markdown_to_blocks(markdown: str) -> list[str]:
     blocks = []
     for line in lines:
         line = line.strip()
-        if line != "":
+        if line != "":            
             blocks.append(line)
     return blocks
 
@@ -63,7 +63,7 @@ def text_to_code(text: str) -> ParentNode:
     if text is None:
         raise ValueError("No text object for text_to_code")
     if len(text) > 8:
-        text = text[4:-4]  # remove '```' and newlines at beginning and end
+        text = text[4:-3]  # remove '```' and newlines at beginning and end
     else:
         text = ""  # empty code segment for some reason
     child = LeafNode(None, text)

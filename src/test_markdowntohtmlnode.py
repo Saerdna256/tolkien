@@ -47,7 +47,7 @@ These are two lines
 of **preformatted** code
 ```"""
         
-        expected_inner_child = LeafNode(None, "These are two lines\nof **preformatted** code")
+        expected_inner_child = LeafNode(None, "These are two lines\nof **preformatted** code\n")
         expected_outer_child = ParentNode("code", [expected_inner_child])        
         expected_parent = ParentNode("pre", [expected_outer_child])
         expected = ParentNode("div", [expected_parent])
@@ -91,4 +91,36 @@ of **preformatted** code
         expected = ParentNode("div", [list_node])
         result = markdown_to_html_node(input)
         self.assertEqual(expected, result)
-        
+
+# Tests given by the tutor:
+    def test_paragraphs(self) -> None:
+        md = """
+This is **bolded** paragraph
+text in a p
+tag here
+
+This is another paragraph with _italic_ text and `code` here
+
+"""
+        node = markdown_to_html_node(md)
+        html = node.to_html()
+        self.assertEqual(
+            html,
+            "<div><p>This is <b>bolded</b> paragraph text in a p tag here</p><p>This is another paragraph with <i>italic</i> text and <code>code</code> here</p></div>",
+        )
+
+    def test_codeblock(self) -> None:
+        md = """
+```
+This is text that _should_ remain
+the **same** even with inline stuff
+```
+"""
+
+        node = markdown_to_html_node(md)
+        html = node.to_html()        
+        self.assertEqual(
+            html,
+            "<div><pre><code>This is text that _should_ remain\nthe **same** even with inline stuff\n</code></pre></div>",
+        )
+       

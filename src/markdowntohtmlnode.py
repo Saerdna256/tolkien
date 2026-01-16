@@ -9,29 +9,23 @@ def markdown_to_html_node(markdown:str) -> ParentNode:
     
     childNodes = []
     # split the markdown into blocks and iterate over these    
-    blocks = markdown_to_blocks(markdown)
-    for block in blocks:
+    blocks = markdown_to_blocks(markdown)    
+    for block in blocks:        
         block_type = block_to_block_type(block)        
         match block_type:
             case BlockType.PARAGRAPH:
-                childNodes.append(text_to_paragraph(block))
-                break
+                childNodes.append(text_to_paragraph(block))                
             case BlockType.HEADING:                
-                childNodes.append(text_to_heading(block))
-                break
+                childNodes.append(text_to_heading(block))                
             case BlockType.CODE:
                 code_tag = text_to_code(block)
-                childNodes.append(ParentNode("pre", [code_tag]))
-                break
+                childNodes.append(ParentNode("pre", [code_tag]))                
             case BlockType.QUOTE:
-                childNodes.append(text_to_blockquote(block))
-                break
+                childNodes.append(text_to_blockquote(block))                
             case BlockType.UNORDERED_LIST:
-                childNodes.append(text_to_unordered_list(block))
-                break
+                childNodes.append(text_to_unordered_list(block))                
             case BlockType.ORDERED_LIST:
-                childNodes.append(text_to_ordered_list(block))
-                break                        
+                childNodes.append(text_to_ordered_list(block))               
 
     # collect all children
     return ParentNode("div", childNodes)

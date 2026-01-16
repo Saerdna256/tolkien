@@ -110,7 +110,7 @@ class TestTextToCode(unittest.TestCase):
 This is preformatted code
 in two lines!
 ```"""
-        expected_inner = LeafNode(None, "This is preformatted code\nin two lines!")
+        expected_inner = LeafNode(None, "This is preformatted code\nin two lines!\n")
         expected = ParentNode("code", [expected_inner])
         result = text_to_code(input)        
         self.assertEqual(result, expected)
