@@ -1,7 +1,7 @@
-from textnode import TextNode, TextType
+from copystatic import copy_static_files
 
 def main() -> None:
-    pass
+    copy_static_files()
 
 
 if __name__ == "__main__":
