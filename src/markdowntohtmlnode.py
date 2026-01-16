@@ -1,7 +1,7 @@
 from parentnode import ParentNode
 from blocktype import BlockType, block_to_block_type
 from mdblockhelpers import markdown_to_blocks, text_to_paragraph, text_to_heading, text_to_code,\
-                            text_to_blockquote
+                            text_to_blockquote, text_to_unordered_list
 
 def markdown_to_html_node(markdown:str) -> ParentNode:
     if (markdown is None) or (markdown == ""):
@@ -27,6 +27,7 @@ def markdown_to_html_node(markdown:str) -> ParentNode:
                 childNodes.append(text_to_blockquote(block))
                 break
             case BlockType.UNORDERED_LIST:
+                childNodes.append(text_to_unordered_list(block))
                 break
             case BlockType.ORDERED_LIST:
                 break                        

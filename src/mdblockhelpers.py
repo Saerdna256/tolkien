@@ -82,7 +82,23 @@ def text_to_blockquote(text: str) -> ParentNode:
     clean_text = clean_text.strip()
     children = text_to_child(clean_text)
     return ParentNode("blockquote", children)  # pyright: ignore[reportArgumentType]
+
+
+# takes a block of markdown and turns it into a html unordered list
+def text_to_unordered_list(text: str) -> ParentNode:
+    if text is None:
+        raise ValueError("No text object for text_to_unordered_list")
+    # create list of li-tagged items
+    list_items = []
+    lines = text.split("\n")
+    for line in lines:
+        clean = line[2:] # remove "- "
+        item = text_to_child(clean)
+        list_items.append(ParentNode("li", item)) # pyright: ignore[reportArgumentType]
+    # wrap the items
+    return ParentNode("ul", list_items)
+
     
 
 
-# TODO: blockquote, unordered list, ordered list
+# TODO: unordered list, ordered list
