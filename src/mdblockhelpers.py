@@ -98,7 +98,21 @@ def text_to_unordered_list(text: str) -> ParentNode:
     # wrap the items
     return ParentNode("ul", list_items)
 
-    
+
+# takes a block of markdown and turns it into an ordered html list
+def text_to_ordered_list(text:str) -> ParentNode:
+    if text is None:
+        raise ValueError("No text object for text_to_ordered_list")
+    # create a list of li-tagged items
+    list_items = []
+    lines = text.split("\n")
+    for line in lines:
+        # Here we don't know how many characters are leading, could be 1. oder 5634.
+        # Solution: Split at the first instance of ". " and throw away the first entry
+        clean = line.split(". ", maxsplit=1)[1]
+        # from here on we can continue as with the unordered list
+        item = text_to_child(clean)
+        list_items.append(ParentNode("li", item)) # pyright: ignore[reportArgumentType]
+    return ParentNode("ol", list_items)
 
 
-# TODO: unordered list, ordered list

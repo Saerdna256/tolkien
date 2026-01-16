@@ -77,4 +77,18 @@ of **preformatted** code
         expected = ParentNode("div", [list_node])
         result = markdown_to_html_node(input)
         self.assertEqual(result, expected)
+    
+    def test_ordered_list(self) -> None:
+        input = """1. One
+2.  Two"""
+        one = LeafNode(None, "One")
+        two = LeafNode(None, " Two")
+        children = [
+            ParentNode("li", [one]),
+            ParentNode("li", [two]),
+        ]
+        list_node = ParentNode("ol", children) # pyright: ignore[reportArgumentType]
+        expected = ParentNode("div", [list_node])
+        result = markdown_to_html_node(input)
+        self.assertEqual(expected, result)
         

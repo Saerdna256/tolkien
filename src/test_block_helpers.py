@@ -1,7 +1,7 @@
 import unittest
 
 from mdblockhelpers import text_to_child, text_to_paragraph, text_to_heading, text_to_code,\
-                            text_to_blockquote, text_to_unordered_list
+                            text_to_blockquote, text_to_unordered_list, text_to_ordered_list
 from leafnode import LeafNode
 from parentnode import ParentNode
 
@@ -160,4 +160,32 @@ class TestTextToUnorderedList(unittest.TestCase):
         children = [one, two, three]
         expected = ParentNode("ul", children) # pyright: ignore[reportArgumentType]
         result = text_to_unordered_list(input)
+        self.assertEqual(result, expected)
+
+
+class TestTextToOrderedList(unittest.TestCase):
+    def test_none(self) -> None:
+        self.assertRaises(ValueError, lambda:text_to_ordered_list(None))  # pyright: ignore[reportArgumentType]
+    
+    def test_empty(self) -> None:
+        input = "1. "
+        expected_item = ParentNode("li", [])
+        expected = ParentNode("ol", [expected_item])
+        result = text_to_ordered_list(input)
+        self.assertEqual(result, expected)
+
+    def test_basic_case(self) -> None:
+        input = """1. Item
+2. 2. Item
+3. Item 3."""
+        one = LeafNode(None, "Item")
+        two = LeafNode(None, "2. Item")
+        three = LeafNode(None, "Item 3.")
+        children = [
+            ParentNode("li", [one]),
+            ParentNode("li", [two]),
+            ParentNode("li", [three]),
+        ]
+        expected = ParentNode("ol", children) # pyright: ignore[reportArgumentType]
+        result = text_to_ordered_list(input)
         self.assertEqual(result, expected)
