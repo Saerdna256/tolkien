@@ -1,6 +1,5 @@
 import os
 from markdowntohtmlnode import markdown_to_html_node
-from htmlnode import HTMLNode
 
 # Takes a markup document and returns the first occurance of an 
 # h1-title without the # and leading/trailing whitespace
@@ -44,8 +43,25 @@ def generate_page(from_path: str, template_path:str, dest_path:str) -> None:
     
     # write new html file, creating directories as needed
     full_dest_path = os.path.normcase(os.path.join(base_dir, dest_path))    
-    os.makedirs(os.path.dirname(full_template_path), exist_ok=True)
+    os.makedirs(os.path.dirname(full_dest_path), exist_ok=True)
     with open(full_dest_path, "w", encoding='utf-8') as file:
         file.write(full_html)
     
     #all done
+
+def generate_pages_recursive(dir_path_content:str, template_path:str, dest_dir_path:str) -> None:
+    base_dir = os.path.normpath(os.path.dirname(__file__) + "/..")
+    content_dir = os.path.normpath(os.path.join(base_dir, dir_path_content))
+    destination_dir = os.path.normpath(os.path.join(base_dir, dest_dir_path))    
+    entries = os.listdir(content_dir)    
+
+    for entry in entries:
+        source = os.path.join(content_dir, entry)
+        destination = os.path.join(destination_dir, entry)
+        if(os.path.isfile(source)):
+            destination = destination[:-2] + "html"
+            generate_page(source, template_path, destination)
+        elif os.path.isdir(source):
+            generate_pages_recursive(source, template_path, destination)
+        
+            
