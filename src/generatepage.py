@@ -14,7 +14,7 @@ def extract_title(document:str) -> str:
 # and creates a final html document with the markdown converted to html
 # inserted in the templates. Writes the new html document to the given path
 # Note: all paths are relatice to our working directory!
-def generate_page(from_path: str, template_path:str, dest_path:str) -> None:
+def generate_page(from_path: str, template_path:str, dest_path:str, rootpath:str) -> None:
     print(f"Generating page from {from_path} to {dest_path} using {template_path}")
     base_dir = os.path.normpath(os.path.dirname(__file__) + "/..")
 
@@ -40,6 +40,8 @@ def generate_page(from_path: str, template_path:str, dest_path:str) -> None:
 
     # replace placehoplders in template
     full_html = template_file.replace('{{ Title }}', title).replace('{{ Content }}', md_html)
+
+    full_html = full_html.replace('href="/', f"href=\"{rootpath}").replace('src="/', f"src=\"{rootpath}")
     
     # write new html file, creating directories as needed
     full_dest_path = os.path.normcase(os.path.join(base_dir, dest_path))    
@@ -49,7 +51,7 @@ def generate_page(from_path: str, template_path:str, dest_path:str) -> None:
     
     #all done
 
-def generate_pages_recursive(dir_path_content:str, template_path:str, dest_dir_path:str) -> None:
+def generate_pages_recursive(dir_path_content:str, template_path:str, dest_dir_path:str, rootpath:str) -> None:
     base_dir = os.path.normpath(os.path.dirname(__file__) + "/..")
     content_dir = os.path.normpath(os.path.join(base_dir, dir_path_content))
     destination_dir = os.path.normpath(os.path.join(base_dir, dest_dir_path))    
@@ -60,8 +62,8 @@ def generate_pages_recursive(dir_path_content:str, template_path:str, dest_dir_p
         destination = os.path.join(destination_dir, entry)
         if(os.path.isfile(source)):
             destination = destination[:-2] + "html"
-            generate_page(source, template_path, destination)
+            generate_page(source, template_path, destination, rootpath)
         elif os.path.isdir(source):
-            generate_pages_recursive(source, template_path, destination)
+            generate_pages_recursive(source, template_path, destination, rootpath)
         
             

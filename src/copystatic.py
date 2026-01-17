@@ -4,7 +4,7 @@ import os
 def copy_static_files(initial:bool = True, publicdir:str = "", staticdir = "") -> None:        
     if initial:
         static_sub = "../static"
-        public_sub = "../public"
+        public_sub = "../docs"
         publicdir = os.path.dirname(__file__)
         staticdir = os.path.normpath(os.path.join(publicdir, static_sub))
         publicdir = os.path.normpath(os.path.join(publicdir, public_sub))
@@ -12,8 +12,8 @@ def copy_static_files(initial:bool = True, publicdir:str = "", staticdir = "") -
         if os.path.isdir(publicdir):
             print("There already is a public directoty, deleting...")
             rmtree(publicdir, True)
-            print("Creating new public directory")
-            os.mkdir(publicdir)
+        print("Creating new public directory")
+        os.mkdir(publicdir)
     # At this point, we can start copying files from staticdir to public_path    
 
     # List the directotry
