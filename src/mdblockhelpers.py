@@ -15,7 +15,7 @@ def markdown_to_blocks(markdown: str) -> list[str]:
     for line in lines:
         line = line.strip()
         if line != "":            
-            blocks.append(line)
+            blocks.append(line)    
     return blocks
 
 
@@ -75,12 +75,15 @@ def text_to_blockquote(text: str) -> ParentNode:
     if text is None:
         raise ValueError("No text object for text_to_blockqute")
     # remove "> " from the start of each line
-    lines = text.split("\n")
+    lines = text.split("\n")    
     clean_text = ""
     for line in lines:
-        clean_text += line[2:]+"\n"
-    clean_text = clean_text.strip()
-    children = text_to_child(clean_text)
+        single_line = line[1:]+"\n"
+        if(single_line[0] == ' '):
+            single_line = single_line[1:]
+        clean_text += single_line
+    clean_text = clean_text.strip()    
+    children = text_to_child(clean_text)    
     return ParentNode("blockquote", children)  # pyright: ignore[reportArgumentType]
 
 

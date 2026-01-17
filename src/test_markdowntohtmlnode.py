@@ -64,6 +64,14 @@ of **preformatted** code
         result = markdown_to_html_node(input)
         self.assertEqual(result, expected)
 
+    def test_blockquote_single_line(self) -> None:
+        input = "> Quote"
+        expected_quote = LeafNode(None, "Quote")
+        expected_node = ParentNode("blockquote", [expected_quote])
+        expected = ParentNode("div", [expected_node])
+        result = markdown_to_html_node(input)        
+        self.assertEqual(result, expected)
+
     def test_unordered_list(self) -> None:
         input = """- One
 - Two"""
@@ -123,4 +131,8 @@ the **same** even with inline stuff
             html,
             "<div><pre><code>This is text that _should_ remain\nthe **same** even with inline stuff\n</code></pre></div>",
         )
-       
+
+if(__name__) == "__main__":
+
+    test = TestMarkdownToHtmlNode()
+    test.test_blockquote_single_line()

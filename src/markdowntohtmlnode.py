@@ -11,7 +11,7 @@ def markdown_to_html_node(markdown:str) -> ParentNode:
     # split the markdown into blocks and iterate over these    
     blocks = markdown_to_blocks(markdown)    
     for block in blocks:        
-        block_type = block_to_block_type(block)        
+        block_type = block_to_block_type(block)                
         match block_type:
             case BlockType.PARAGRAPH:
                 childNodes.append(text_to_paragraph(block))                

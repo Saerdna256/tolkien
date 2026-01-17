@@ -30,7 +30,7 @@ def block_to_block_type(block_text:str) -> BlockType:
     # quote block
     quote_block = True
     for line in lines:
-        if not line.startswith("> "):
+        if not line.startswith(">"):
             quote_block = False
             break
     if quote_block:
